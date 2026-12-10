@@ -30,7 +30,7 @@ CREATE TABLE entries (
   created_at         timestamptz     NOT NULL DEFAULT now(),
   -- an entry's currency must match its account's currency
   FOREIGN KEY (account_id, currency) REFERENCES accounts (id, currency)
-)
+);
 
 CREATE INDEX entries_transaction_id_idx ON entries (transaction_id);
 CREATE INDEX entries_account_id_idx ON entries (account_id);
